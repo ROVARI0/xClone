@@ -1,0 +1,11 @@
+DATABASE_URL="postgres://e8cc863bd1b7bb7126e04fab43e46b08b432eec1136d05e9785ddcb95401f5a8:sk_vRCheDAzZJcPd7apN9h3b@pooled.db.prisma.io:5432/postgres?uselibpqcompat=true&sslmode=require"
+
+BETTER_AUTH_SECRET=IIVXyaABoXKy1DAeHxFievRMPD969ciX
+
+BETTER_AUTH_URL=http://localhost:3000 
+
+CLOUDINARY_CLOUD_NAME=
+
+CLOUDINARY_API_SECRET=
+
+CLOUDINARY_API_KEY=
