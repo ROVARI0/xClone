@@ -1,4 +1,5 @@
 import Container from "@/components/layouts/Container";
+import LoadingSpinner from "@/components/loading/LoadingSpinner";
 import ProfileModal from "@/components/modal/ProfileModal";
 import ProfileCard from "@/components/profile/ProfileCard";
 import { getCurrentUserProfile } from "@/server-actions/getCurrentUserProfile";
@@ -18,7 +19,7 @@ async function ProfileComponent() {
 export default async function ProfilePage() {
   return (
     <Container title="Profile">
-      <Suspense fallback={<p className="text-white">Loading...</p>}>
+      <Suspense fallback={<LoadingSpinner />}>
         <ProfileComponent />
       </Suspense>
     </Container>
