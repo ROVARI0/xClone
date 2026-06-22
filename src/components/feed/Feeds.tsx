@@ -1,10 +1,41 @@
+"use client";
 import CreatePostsAction from "./CreatePostsAction";
 import Container from "../layouts/Container";
+import { usePosts } from "@/custom-hooks/usePost";
+import LoadingSpinner from "../loading/LoadingSpinner";
+import Feed from "./Feed";
+import { useInView } from "react-intersection-observer";
+import { useEffect } from "react";
 
 export default function Feeds() {
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, status } =
+    usePosts();
+  const { ref, inView } = useInView();
+
+  useEffect(() => {
+    if (inView && hasNextPage) {
+      fetchNextPage();
+    }
+  }, [fetchNextPage, inView, hasNextPage]);
+
+  if (status === "pending") {
+    return (
+      <Container title="For you">
+        <LoadingSpinner />
+      </Container>
+    );
+  }
+  const posts = data?.pages.flatMap((page) => page.posts) ?? [];
+
   return (
     <Container title="For you">
-      <CreatePostsAction />;
+      <CreatePostsAction />
+      {posts.map((post) => {
+        return <Feed post={post} key={post.id} />;
+      })}
+      <div ref={ref} className="h-10 flex items-center justify-center">
+        {isFetchingNextPage && <LoadingSpinner />}
+      </div>
     </Container>
   );
 }

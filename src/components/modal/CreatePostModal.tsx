@@ -9,19 +9,24 @@ import { ImageIcon, Smile, X } from "lucide-react";
 import Image from "next/image";
 import EmojiPicker, { EmojiClickData, Theme } from "emoji-picker-react";
 import PostButton from "../ui/PostButton";
+import axios from "axios";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function CreatePostModal() {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [content, setContent] = useState("");
   const [imagePreview, setImagePreview] = useState<null | string>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [loading, setLoading] = useState(false);
   const { isCreatePostOpen, closeCreatePost } = useModalStore();
   const { data: session } = authClient.useSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
-
+  const queryClient=useQueryClient();
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
+    setImageFile(file);
 
     const preview = URL.createObjectURL(file);
     setImagePreview(preview);
@@ -33,6 +38,34 @@ export default function CreatePostModal() {
 
   const handleEmojiClick = (emojiData: EmojiClickData) => {
     setContent((prev) => prev + emojiData.emoji);
+  };
+
+  const handleSubmit = async () => {
+    try {
+      setLoading(true);
+
+      const formData = new FormData();
+      if (content) {
+        formData.append("content", content);
+      }
+
+      if (imageFile) {
+        formData.append("image", imageFile);
+      }
+
+      await axios.post("/api/posts", formData);
+      setContent("");
+      setImageFile(null);
+      setImagePreview(null);
+      
+      queryClient.invalidateQueries({ queryKey: ["posts"] })
+
+      closeCreatePost();
+    } catch (error) {
+      console.error("CREATE_POST_ERROR", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -94,7 +127,11 @@ export default function CreatePostModal() {
         )}
       </div>
       <div className="flex justify-end">
-        <PostButton title="Post" />
+        <PostButton
+          title={loading ? "Posting..." : "Post"}
+          onClick={handleSubmit}
+          disabled={loading}
+        />
       </div>
     </Modal>
   );
