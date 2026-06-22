@@ -2,13 +2,20 @@
 import { useModalStore } from "@/store/useModalStore";
 import Avatar from "../ui/Avatar";
 import { User } from "@/types/user";
+import FollowButton from "../ui/FollowButton";
 
 interface profileCardProps {
   userProfile: User;
+  currentUserId: string;
 }
 
-export default function ProfileCard({ userProfile }: profileCardProps) {
+export default function ProfileCard({
+  userProfile,
+  currentUserId,
+}: profileCardProps) {
   const { openEditProfile } = useModalStore();
+
+  const isOwnProfile = userProfile.id === currentUserId;
   return (
     <>
       <div className="flex items-center justify-between">
@@ -32,21 +39,25 @@ export default function ProfileCard({ userProfile }: profileCardProps) {
 
       {userProfile.bio ? (
         <p className="text-white/80 my-6 text-sm">{userProfile.bio}</p>
-      ) : (
+      ) : isOwnProfile ? (
         <p
           className="text-blue-500 text-sm my-4 cursor-pointer"
           onClick={openEditProfile}
         >
           Add bio
         </p>
-      )}
+      ) : null}
 
-      <button
-        onClick={openEditProfile}
-        className="w-full py-1 border border-border text-white/90 rounded-lg cursor-pointer"
-      >
-        Edit Profile
-      </button>
+      {isOwnProfile ? (
+        <button
+          onClick={openEditProfile}
+          className="w-full py-1 border border-border text-white/90 rounded-lg cursor-pointer"
+        >
+          Edit Profile
+        </button>
+      ) : (
+   <FollowButton userId={userProfile.id} isFollowing={userProfile.isFollowing}/>
+      )}
     </>
   );
 }

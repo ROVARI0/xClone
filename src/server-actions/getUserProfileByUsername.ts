@@ -44,6 +44,8 @@ export async function getUserProfileByUsername(username: string) {
     email: user.email,
     image: user.image,
     createdAt: user.createdAt,
+    username:user.username,
+    
     isFollowing: user.followers.length > 0,
     _count: {
       posts: user._count.posts,

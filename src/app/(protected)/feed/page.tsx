@@ -1,9 +1,6 @@
+import Feeds from "@/components/feed/Feeds";
 import Container from "@/components/layouts/Container";
 
 export default function FeedsPage() {
-  return (
-    <Container title="For you">
-      <div className="text-white">feed page </div>
-    </Container>
-  );
+  return <Feeds />;
 }
