@@ -9,6 +9,7 @@ export default function Logo() {
         alt="logo"
         width={50}
         height={50}
+
         // className="shadow-md"
       />
     </Link>

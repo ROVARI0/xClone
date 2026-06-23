@@ -1,5 +1,5 @@
 "use client";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import {
   Home,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useModalStore } from "@/store/useModalStore";
+import { authClient } from "@/lib/auth-client"; // import your client
 
 type NavItem =
   | { href: string; icon: LucideIcon; isAction?: false }
@@ -28,6 +29,15 @@ export const navItems: NavItem[] = [
 export default function Sidebar() {
   const pathname = usePathname();
   const { openCreatePost } = useModalStore();
+  const router = useRouter();
+  const handleLogout = async () => {
+    try {
+      await authClient.signOut(); // clears session
+      router.push("/login"); // manually redirect
+    } catch (error) {
+      console.error("LOGOUT_ERROR", error);
+    }
+  };
   return (
     <aside className="m-3 hidden md:flex items-center justify-between flex-col fixed z-50 top-0 left-0 h-screen bg-white ">
       <Logo />
@@ -40,7 +50,7 @@ export default function Sidebar() {
           if (item.isAction) {
             return (
               <button
-              onClick={openCreatePost}
+                onClick={openCreatePost}
                 key={index}
                 className="p-4 bg-black text-white rounded-md border-2 border-black hover:bg-white hover:text-black transition font-bold"
               >
@@ -67,7 +77,10 @@ export default function Sidebar() {
       </div>
 
       {/* Logout button */}
-      <button className="mb-6 p-4 rounded-md border-2 border-black bg-white text-black hover:bg-black hover:text-white transition font-bold">
+      <button
+        onClick={handleLogout}
+        className="mb-6 p-4 rounded-md border-2 border-black bg-white text-black hover:bg-black hover:text-white transition font-bold"
+      >
         <LogOut size={30} />
       </button>
     </aside>

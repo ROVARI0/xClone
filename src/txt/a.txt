@@ -12,3 +12,5 @@ CLOUDINARY_API_KEY=
 
 
 cloudinary = lawliet google
+
+ReplyModal=windowrefresh

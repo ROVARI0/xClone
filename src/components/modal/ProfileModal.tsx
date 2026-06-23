@@ -14,7 +14,7 @@ interface profileModalProps {
 
 export default function ProfileModal({ userProfile }: profileModalProps) {
   const inputStyles =
-    "bg-surface border border-border rounded-lg px-3 py-2 text-white text-sm focus:outline-none";
+    "border-2 border-black bg-white text-black font-bold px-3 py-2 text-sm shadow-[4px_4px_0px_0px_black] focus:outline-none";
 
   const { closeEditProfile, isEditProfileOpen } = useModalStore();
   const router = useRouter();
@@ -30,8 +30,7 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     setAvatarFile(file);
-    const previewURL = URL.createObjectURL(file);
-    setAvatarPreview(previewURL);
+    setAvatarPreview(URL.createObjectURL(file));
   };
 
   const handleSubmit = async () => {
@@ -45,9 +44,7 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
       formdata.append("name", name || "");
       formdata.append("username", username || "");
       formdata.append("bio", bio || "");
-      if (avatarFile) {
-        formdata.append("image", avatarFile);
-      }
+      if (avatarFile) formdata.append("image", avatarFile);
 
       await axios.patch("/api/profile/update", formdata);
       router.refresh();
@@ -69,9 +66,9 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
       onClose={closeEditProfile}
       isOpen={isEditProfileOpen}
     >
-      <div className="space-y-6 mt-4">
+      <div className="space-y-6 mt-4 bg-white text-black border-4 border-black p-6 shadow-[6px_6px_0px_0px_black]">
         <div className="flex items-center gap-4">
-          <div className="relative w-16 h-16 rounded-full overflow-hidden">
+          <div className="relative w-16 h-16 border-2 border-black shadow-[3px_3px_0px_0px_black] overflow-hidden">
             <Image
               src={avatarPreview || "/images/avatar.png"}
               alt="avatar"
@@ -80,18 +77,19 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
             />
           </div>
 
-          <label className="text-sm text-white cursor-pointer hover-underline">
+          <label className="text-sm font-bold text-black cursor-pointer border-2 border-black px-2 py-1 shadow-[3px_3px_0px_0px_black] hover:bg-black hover:text-white transition">
             Change Avatar
             <input
               className="hidden"
               type="file"
-              accept="images/*"
+              accept="image/*"
               onChange={handleAvatarChange}
             />
           </label>
         </div>
+
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-text-muted">Name</label>
+          <label className="text-xs font-bold text-black">Name</label>
           <input
             type="text"
             placeholder="@Name"
@@ -100,8 +98,9 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
             className={inputStyles}
           />
         </div>
+
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-text-muted">Username</label>
+          <label className="text-xs font-bold text-black">Username</label>
           <input
             type="text"
             placeholder="@Username"
@@ -110,8 +109,9 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
             className={inputStyles}
           />
         </div>
+
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-text-muted">Bio</label>
+          <label className="text-xs font-bold text-black">Bio</label>
           <textarea
             rows={3}
             value={bio || ""}
@@ -122,11 +122,11 @@ export default function ProfileModal({ userProfile }: profileModalProps) {
 
         <div className="flex justify-end">
           <button
-          disabled={loading}
+            disabled={loading}
             onClick={handleSubmit}
-            className="bg-white text-black text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition cursor-pointer"
+            className="bg-white text-black text-sm font-bold px-4 py-2 border-2 border-black shadow-[4px_4px_0px_0px_black] hover:bg-black hover:text-white transition"
           >
-            {loading ? "Saving.." : "Save"}
+            {loading ? "Saving..." : "Save"}
           </button>
         </div>
       </div>

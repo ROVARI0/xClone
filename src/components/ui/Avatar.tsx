@@ -1,18 +1,24 @@
-import Image from "next/image"
+import Image from "next/image";
 
 interface AvatarProps {
-  imgSrc: string,
-  alt: string,
-  width: number,
-  height: number
+  imgSrc: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
-export default function Avatar({imgSrc, alt, width, height}: AvatarProps) {
+export default function Avatar({ imgSrc, alt, width, height }: AvatarProps) {
   return (
-    <div className="relative rounded-full overflow-hidden shrink-0" style={{
-      width, height
-    }}>
-      <Image src={imgSrc} alt={alt} fill className="object-cover"/>
+    <div
+      className="relative border-2 border-black shadow-[4px_4px_0px_0px_black] overflow-hidden shrink-0"
+      style={{ width, height }}
+    >
+      <Image
+        src={imgSrc}
+        alt={alt}
+        fill
+        className="object-cover"
+      />
     </div>
-  )
+  );
 }

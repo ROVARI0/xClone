@@ -4,6 +4,7 @@ import Link from "next/link";
 import moment from "moment";
 import { Ellipsis } from "lucide-react";
 import Image from "next/image";
+import PostActions from "../general/PostActions";
 
 interface FeedProps {
   post: Post;
@@ -12,9 +13,9 @@ interface FeedProps {
 
 export default function Feed({ post, action }: FeedProps) {
   return (
-    <div className="border-b border-border p-4 space-y-3">
+    <div className="border-4 border-black p-6 space-y-4 bg-white shadow-[6px_6px_0px_0px_black]">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Avatar
             imgSrc={post.author.image || "/images/avatar.png"}
             alt={post.author.name || "avatar"}
@@ -23,25 +24,29 @@ export default function Feed({ post, action }: FeedProps) {
           />
           <Link
             href={post.author.username || ""}
-            className="text-white font-semibold text-sm hover:underline"
+            className="text-black font-bold text-sm hover:bg-black hover:text-white px-2 py-1 border-2 border-black transition"
           >
             {post.author.username}
           </Link>
 
-          <span className="text-text-muted text-sm">
+          <span className="text-black text-xs font-semibold">
             {moment(post.createdAt).fromNow()}
           </span>
-          <Ellipsis size={18} className="text-text-muted cursor-pointer" />
         </div>
+        <Ellipsis
+          size={20}
+          className="text-black cursor-pointer hover:bg-black hover:text-white border-2 border-black rounded p-1 transition"
+        />
       </div>
+
       <Link href={`/feed/${post.id}`} className="space-y-3">
         {post.content && (
-          <p className="text-white/80 text-sm leading-relaxed">
+          <p className="text-black font-bold text-sm leading-relaxed">
             {post.content}
           </p>
         )}
         {post.image && (
-          <div className="relative h-80 aspect-square rounded-xl overflow-hidden">
+          <div className="relative h-80 aspect-square border-4 border-black overflow-hidden shadow-[4px_4px_0px_0px_black]">
             <Image
               src={post.image}
               alt="post image"
@@ -51,6 +56,8 @@ export default function Feed({ post, action }: FeedProps) {
           </div>
         )}
       </Link>
+
+      {action && <PostActions post={post} />}
     </div>
   );
 }

@@ -16,9 +16,7 @@ export default function SearchPage() {
     try {
       setLoading(true);
       const res = await axios.get("/api/users/search", {
-        params: {
-          q: searchQuery,
-        },
+        params: { q: searchQuery },
       });
       setUsers(res.data);
     } catch (error) {
@@ -28,48 +26,58 @@ export default function SearchPage() {
     }
   };
 
-  //fetch when page loads
   useEffect(() => {
     fetchUsers();
   }, []);
 
-  // refetch when users type
   useEffect(() => {
     const delay = setTimeout(() => {
       fetchUsers(query);
-    }, 400); //debounce
-
+    }, 400); // debounce
     return () => clearTimeout(delay);
   }, [query]);
 
   return (
     <Container title="Search">
-      <div className="flex items-center gap-3 py-3 px-4 bg-background border border-border rounded-xl">
-        <Search size={18} className="text-text-muted" />
+      {/* Search bar */}
+      <div className="flex items-center gap-3 py-3 px-4 border-4 border-black bg-white shadow-[6px_6px_0px_0px_black]">
+        <Search size={18} className="text-black" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           type="text"
           placeholder="Search"
-          className="w-full bg-transparent text-sm text-white placeholder:text-text-muted focus:outline-none"
+          className="w-full bg-transparent text-sm text-black font-bold placeholder:text-black/60 focus:outline-none"
         />
       </div>
-      <h2 className="font-semibold text-text-muted my-4">
-        {query ? "Search" : "Follow Suggestions"}
+
+      {/* Section title */}
+      <h2 className="font-bold text-black my-4 uppercase tracking-wide">
+        {query ? "Search Results" : "Follow Suggestions"}
       </h2>
-      {loading && <LoadingSpinner />}
-      {!loading && users.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-14 text-text-muted space-y-4">
-          <UserSearch size={36} className="mb-3 opacity-70" />
-          <p className="text-sm font-medium">No users found</p>
+
+      {/* Loading state */}
+      {loading && (
+        <div className="flex justify-center items-center py-10 border-4 border-black bg-white shadow-[6px_6px_0px_0px_black]">
+          <LoadingSpinner />
+          <p className="ml-3 text-black font-bold">Loading...</p>
         </div>
       )}
 
+      {/* Empty state */}
+      {!loading && users.length === 0 && (
+        <div className="flex flex-col items-center justify-center py-14 space-y-4 border-4 border-black bg-white shadow-[6px_6px_0px_0px_black]">
+          <UserSearch size={36} className="mb-3 text-black" />
+          <p className="text-sm font-bold text-black">No users found</p>
+        </div>
+      )}
+
+      {/* Results */}
       {!loading && users.length > 0 && (
         <div className="space-y-3">
-          {users.map((user) => {
-            return <SearchCard key={user.id} user={user} />;
-          })}
+          {users.map((user) => (
+            <SearchCard key={user.id} user={user} />
+          ))}
         </div>
       )}
     </Container>

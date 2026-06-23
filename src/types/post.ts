@@ -11,10 +11,10 @@ export type Post = {
     image: string | null
   }
 
-  likes: { id: string }[]
+  like: { id: string }[]
 
   _count: {
-    likes: number
+    like: number
     comments: number
   }
 }

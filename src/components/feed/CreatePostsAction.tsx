@@ -10,7 +10,7 @@ export default function CreatePostsAction() {
   const { data: session } = authClient.useSession();
   const { openCreatePost } = useModalStore();
   return (
-    <div className="flex items-center gap-4 border-b border-border py-2">
+    <div className="flex items-center gap-4 border-b-2 border-black py-2">
       <Link href="/profile">
         <Avatar
           imgSrc={session?.user.image || "/images/avatar.png"}
@@ -22,7 +22,7 @@ export default function CreatePostsAction() {
       <div className="w-full flex justify-between items-center">
         <p
           onClick={openCreatePost}
-          className="text-text-muted text-sm cursor-pointer"
+          className="text-black font-bold text-sm cursor-pointer hover:bg-black hover:text-white border-2 border-black px-2 py-1 transition"
         >
           What&apos;s new?
         </p>

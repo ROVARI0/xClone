@@ -4,6 +4,7 @@ interface AutoSizeTextareaProps {
   maxHeight?: number;
   placeholder?: string;
   value?: string;
+    className?: string;
   onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
