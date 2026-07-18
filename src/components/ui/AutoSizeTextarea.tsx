@@ -4,7 +4,7 @@ interface AutoSizeTextareaProps {
   maxHeight?: number;
   placeholder?: string;
   value?: string;
-    className?: string;
+  className?: string;
   onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
@@ -35,7 +35,7 @@ export default function AutoSizeTextarea({
 
   return (
     <textarea
-      className="w-full resize-none bg-transparent text-white placeholder:text-text-muted outline-none text-sm leading-relaxed"
+      className="w-full resize-none bg-transparent text-black placeholder:text-text-muted outline-none text-sm leading-relaxed"
       value={value}
       placeholder={placeholder}
       rows={1}
